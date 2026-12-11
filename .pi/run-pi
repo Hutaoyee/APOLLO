@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+project=$(dirname "$(dirname "$(realpath "$0")")")
+cd "$project"
+if [ -z "${APOLLO_SMART_CONTENT_KEY+x}" ] && [ -r Code/.env ]; then
+  APOLLO_SMART_CONTENT_KEY=$(sed -n 's/^APOLLO_SMART_CONTENT_KEY=//p' Code/.env)
+  export APOLLO_SMART_CONTENT_KEY
+fi
+if [ -z "${APOLLO_ESPERANTA_TOKEN+x}" ] && [ -r Code/.env ]; then
+  APOLLO_ESPERANTA_TOKEN=$(sed -n 's/^APOLLO_ESPERANTA_TOKEN=//p' Code/.env)
+  export APOLLO_ESPERANTA_TOKEN
+fi
+exec "$project/Code/node_modules/.bin/pi" \
+  --no-skills --skill "$project/.pi/skills" \
+  --skill "$project/.pi/npm/node_modules/pi-subagents/skills" \
+  "$@"

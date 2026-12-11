@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+launcher=$(realpath "$0")
+cd "$(dirname "$launcher")"
+export APOLLO_OPEN_WORKBENCH=1
+exec ./.pi/run-pi "$@"

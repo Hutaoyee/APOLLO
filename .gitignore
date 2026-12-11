@@ -1,0 +1,9 @@
+.runtime/
+__pycache__/
+node_modules/
+
+/Code/.env
+
+/cookies.json
+/Assets/wallpaper-refs/
+.DS_Store

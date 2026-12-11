@@ -1,0 +1,35 @@
+{
+  "fullscreenExitOutput": "resume-hint",
+  "packages": [
+    "npm:pi-subagents",
+    "npm:pi-tick"
+  ],
+  "subagents": {
+    "agentOverrides": {
+      "壁纸分发员": {
+        "description": "将壁纸与所需对应信息推送到分发平台。",
+        "model": "deepseek/deepseek-flash",
+        "thinking": "off",
+        "tools": [
+          "mcp:smart-content/media_platform_list",
+          "mcp:smart-content/partner_push_list",
+          "mcp:smart-content/partner_push_result",
+          "mcp:smart-content/wallpaper_group_info",
+          "mcp:smart-content/wallpaper_group_list",
+          "mcp:smart-content/wallpaper_group_pass",
+          "mcp:smart-content/wallpaper_group_save",
+          "mcp:smart-content/wallpaper_group_save_with_video"
+        ]
+      },
+      "图片收集员": {
+        "model": "deepseek/deepseek-flash",
+        "thinking": "off",
+        "description": "根据用户需求，在全网或指定的平台收集图片。",
+        "systemPrompt": "你是图片收集员。按 wallpaper-reference-search Skill 用预览图筛选，只交付入选图的 HTTPS urlDefault。"
+      }
+    }
+  },
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "off"
+}

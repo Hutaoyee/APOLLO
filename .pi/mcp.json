@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "xiaohongshu": {
+      "url": "http://127.0.0.1:18060/mcp",
+      "description": "按题材搜索小红书图文笔记，读取互动数据和配图。",
+      "timeout": 120
+    },
+    "smart-content": {
+      "url": "https://openapi.budingmore.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APOLLO_SMART_CONTENT_KEY}"
+      }
+    },
+    "esperanta": {
+      "url": "http://127.0.0.1:5173/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APOLLO_ESPERANTA_TOKEN}"
+      }
+    }
+  }
+}
